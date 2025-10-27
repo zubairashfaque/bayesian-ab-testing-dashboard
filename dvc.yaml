@@ -1,0 +1,41 @@
+stages:
+  load_data:
+    cmd: poetry run python scripts/load_data.py
+    deps:
+      - scripts/load_data.py
+      - src/data/loader.py
+      - data/raw/cookie_cats.csv
+    outs:
+      - data/intermediate/loaded_data.csv:
+          cache: false
+    desc: "Stage 1: Load Cookie Cats dataset from raw storage"
+
+  validate_data:
+    cmd: poetry run python scripts/validate_data.py
+    deps:
+      - scripts/validate_data.py
+      - src/data/validator.py
+      - data/intermediate/loaded_data.csv
+    outs:
+      - data/intermediate/validated_data.csv:
+          cache: false
+      - data/intermediate/validation_report.json:
+          cache: false
+    desc: "Stage 2: Validate data quality and integrity"
+
+  preprocess_data:
+    cmd: poetry run python scripts/preprocess_data.py
+    deps:
+      - scripts/preprocess_data.py
+      - src/data/preprocessor.py
+      - data/intermediate/validated_data.csv
+    outs:
+      - data/processed/processed_data.csv:
+          cache: false
+      - data/processed/train_data.csv:
+          cache: false
+      - data/processed/test_data.csv:
+          cache: false
+      - data/intermediate/preprocessing_report.json:
+          cache: false
+    desc: "Stage 3: Preprocess data and create train/test splits"

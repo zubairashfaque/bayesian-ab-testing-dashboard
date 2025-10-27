@@ -70,6 +70,8 @@ docs/api/_autosummary/
 # Data and outputs (DVC tracked)
 data/raw/*.csv
 data/processed/*.csv
+data/intermediate/*.csv
+data/intermediate/*.json
 data/external/*
 models/production/*.pkl
 models/experiments/*
@@ -95,3 +97,6 @@ Thumbs.db
 # DVC
 .dvc/cache
 .dvc/tmp
+
+# Project planning documents (internal use only)
+PROJECT_PLAN.md
