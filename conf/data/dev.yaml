@@ -1,0 +1,23 @@
+# Development data configuration
+dataset:
+  name: cookie_cats
+  source: kaggle
+  filename: cookie_cats.csv
+
+validation:
+  required_columns:
+    - userid
+    - version
+    - sum_gamerounds
+    - retention_1
+    - retention_7
+
+  expected_versions:
+    - gate_30
+    - gate_40
+
+preprocessing:
+  test_size: 0.2
+  random_state: 42
+  stratify_by: version
+  high_engagement_threshold: 50

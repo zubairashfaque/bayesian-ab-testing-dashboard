@@ -1,0 +1,17 @@
+# Uninformative (flat) prior configuration
+prior:
+  name: uninformative
+  description: "Flat prior - Beta(1, 1) - No prior knowledge"
+
+  alpha: 1
+  beta: 1
+
+  # This results in Uniform(0, 1) prior for conversion rates
+
+credible_interval: 0.95
+
+rope:
+  # Region of Practical Equivalence
+  # Effect sizes smaller than this are considered practically equivalent
+  lower: -0.01  # -1 percentage point
+  upper: 0.01   #  1 percentage point

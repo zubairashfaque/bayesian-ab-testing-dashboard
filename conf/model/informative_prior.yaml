@@ -1,0 +1,17 @@
+# Informative prior configuration
+prior:
+  name: informative
+  description: "Informative prior - Beta(10, 15) - Based on typical 40% retention"
+
+  alpha: 10
+  beta: 15
+
+  # This encodes prior belief that retention is around 40% (10/(10+15))
+  # with moderate confidence (total of 25 prior observations)
+
+credible_interval: 0.95
+
+rope:
+  # Region of Practical Equivalence
+  lower: -0.01  # -1 percentage point
+  upper: 0.01   #  1 percentage point
